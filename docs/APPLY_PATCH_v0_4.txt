@@ -1,0 +1,19 @@
+# Apply v0.4 Overlay Patch
+
+This patch is designed for the LAN-enabled v0.3 project archive supplied earlier in this conversation.
+
+1. Stop the running backend and frontend terminals with Ctrl+C.
+2. Make a backup copy of your current project folder.
+3. Extract `Interactive_NFA_Minimizer_v0_4_Overlay_Patch.zip` directly into the existing project root (the folder containing `backend`, `frontend`, `docs`, and `README.md`).
+4. Allow the extracted files to overwrite matching source files.
+5. Keep your existing `.venv` and `frontend/node_modules` folders. The patch does not include or replace them.
+6. No new frontend packages were added, so do not run `npm install` just for this patch.
+7. `httpx` was added to `backend/requirements.txt` for the API test suite. If it is missing from your current Python environment, install only it:
+   `pip install httpx`
+8. Run the backend tests:
+   `cd backend`
+   `$env:PYTHONPATH = "."`
+   `python -m unittest discover -s tests -v`
+9. Restart the backend and frontend using your usual commands.
+
+If your local v0.3 project contains source changes that were not part of the LAN-enabled v0.3 archive, review/merge those differences rather than blindly overwriting them.

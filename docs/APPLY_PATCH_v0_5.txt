@@ -1,0 +1,13 @@
+Apply v0.5 to the existing v0.4 project
+======================================
+
+1. Stop the frontend and backend terminals with Ctrl+C.
+2. Make a backup copy of the current project folder.
+3. Extract Interactive_NFA_Minimizer_v0_5_Overlay_Patch.zip into the existing project root (the folder containing backend, frontend, docs, and README.md).
+4. Allow matching source files to be overwritten.
+5. Keep the existing .venv and frontend/node_modules folders. No frontend dependency was added.
+6. httpx is listed in backend/requirements.txt. If it is missing from the existing Python environment, run: pip install httpx
+7. From backend, run: $env:PYTHONPATH = "."; python -m unittest discover -s tests -v
+8. Restart the backend and frontend using the existing run commands.
+
+The overlay patch is intended for the v0.4 project archive. If the local folder contains additional uncommitted source changes, compare those changes before overwriting.
