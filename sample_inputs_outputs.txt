@@ -1,0 +1,50 @@
+CS311 Final Project — Phase 2: Sample Inputs and Outputs
+Interactive NFA Minimizer (Bianchini et al., 2024 — Incremental NFA minimization)
+Author: Marco Magdy — 24030037
+
+================================================================
+SAMPLE 1 — Phase 1 worked example (the main demo)
+================================================================
+
+Input NFA
+---------
+Alphabet: {a, b}
+Initial state: q0
+Final state: q4
+
+State | a        | b
+------+----------+----------
+q0    | {q2, q3} | {q4}
+q1    | {q2, q3} | {q4}
+q2    | {q2}     | {q4}
+q3    | {q4}     | {q3}
+q4    | {q4}     | {q4}
+
+Output (minimization result)
+----------------------------
+State signatures (Section 6): q0 = b, q1 = b, q2 = b, q3 = a, q4 = ε
+Only the pair (q0, q1) is WHITE (bisimilar), so q0 and q1 merge.
+Equivalence classes: {q0, q1}, {q2}, {q3}, {q4}
+Result: 5 states → 4 states. Language preserved.
+Backend verification: PASSED.
+
+Word checks on original vs minimized NFA
+----------------------------------------
+Word "aa": ACCEPTED by both automata.
+Word "" (empty word): REJECTED by both automata.
+
+================================================================
+SAMPLE 2 — How to reproduce
+================================================================
+1. Open the web app (see README: backend on port 8000, frontend on 5173).
+2. Demo Library → "Phase 1 Worked Example: q0–q4" → Load.
+3. Press Minimize → Minimization Results shows 5 → 4, verification PASSED,
+   the signatures table, and the state mapping.
+4. Word Simulator → enter "aa" → both automata accept; leave it blank →
+   both reject.
+5. Algorithm Explorer → step through the recorded trace (212 events for
+   this example), including DOUBTS / RELAX activity.
+
+Backend tests: 27/27 passed (16 minimizer, 6 domain, 5 API) — see README.
+Note: the result is a bisimulation-minimum NFA, not necessarily a globally
+state-minimum NFA (exact NFA minimization is PSPACE-complete).
